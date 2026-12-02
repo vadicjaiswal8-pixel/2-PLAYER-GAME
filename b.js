@@ -148,7 +148,7 @@ dots(d,me,mine){const S=56,P=22,L=5*S+2*P,col=v=>v==me?'#e5392f':OC();let s='';
  for(let r=0;r<6;r++)for(let c=0;c<5;c++)s+=ln('h',r,c,d.h[r*5+c]);for(let r=0;r<5;r++)for(let c=0;c<6;c++)s+=ln('v',r,c,d.v[r*6+c]);
  for(let r=0;r<6;r++)for(let c=0;c<6;c++)s+='<circle cx="'+(P+c*S)+'" cy="'+(P+r*S)+'" r="6" fill="#1a1a1a"/>';
  const a=d.b.filter(v=>v==me).length,z=d.b.filter(v=>v>=0&&v!=me).length;
- $('#bb').innerHTML='<div class="L" style="font-size:20px">You '+a+' – '+z+' '+on.opp+'</div><svg viewBox="0 0 '+L+' '+L+'" width="100%" style="max-width:340px">'+s+'</svg>';
+ $('#bb').innerHTML='<div class="L" style="font-size:20px">'+(LOC?LNM(0):'You')+' '+a+' – '+z+' '+(LOC?LNM(1):on.opp)+'</div><svg viewBox="0 0 '+L+' '+L+'" width="100%" style="max-width:340px">'+s+'</svg>';
  $('#bb').querySelectorAll('[data-k]').forEach(e=>e.onpointerdown=()=>{if(mine&&d.win==null)send({t:'in',k:e.dataset.k,r:+e.dataset.r,c:+e.dataset.c})})},
 uttt(d,me,mine){let h='<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:340px;margin:0 auto">';
  for(let b=0;b<9;b++){const w=d.w[b],act=mine&&d.win==null&&w<0&&(d.nx<0||d.nx==b);
@@ -168,13 +168,13 @@ sea(d,me,mine){
   $('#rnd').onpointerdown=()=>{X.fl=randFleet();draw()};
   $('#rdy').onpointerdown=()=>send({t:'in',place:X.fl.map(o=>({id:o.id,x:o.x,y:o.y,h:o.h})),ready:1});return}
  const my=fleetFromBoard(d.mine).map(o=>{o.dim=cellsOf(o).every(i=>d.eshot[i]==2);return o});
- $('#bb').innerHTML='<div class="L" style="font-size:18px">Enemy waters · sunk '+d.sunk.length+'/5</div><div id="ew">'+seaSvg(330,sunkShips(d.sunk),marksOf(d.myshot))+'</div><div class="L" style="font-size:18px">Your fleet · lost '+d.esunk+'/5</div>'+seaSvg(210,my,marksOf(d.eshot));
+ $('#bb').innerHTML='<div class="sea2"><div class="mf1"><div class="L" style="font-size:18px">Enemy waters · sunk '+d.sunk.length+'/5</div><div id="ew">'+seaSvg(330,sunkShips(d.sunk),marksOf(d.myshot))+'</div></div><div class="mf"><div class="L" style="font-size:18px">Your fleet · lost '+d.esunk+'/5</div>'+seaSvg(210,my,marksOf(d.eshot))+'</div></div>';
  $('#ew').onpointerdown=e=>{if(!mine||d.win!=null)return;const[cx,cy]=cellAt(e,$('#ew'));if(cx>=0&&cx<10&&cy>=0&&cy<10&&!d.myshot[cy*10+cx])send({t:'in',x:cx,y:cy})}}
 };
-function bs(d){const me=d.ids.indexOf(pid),mine=d.turn==me,pl=cur=='sea'&&d.ph=='place';
+function bs(d){const sea=cur=='sea',me=LOC?(sea?d.k:0):d.ids.indexOf(pid),mine=LOC&&!sea?d.win==null:d.turn==me,pl=sea&&d.ph=='place';
  if(!$('#bb')){$('#gm').innerHTML='<div class="sc" id="st"></div><div id="bb"></div>';const c=$('#cd');if(c)c.textContent=''}
- $('#st').textContent=d.win!=null?(d.win==me?'You win!':on.opp+' wins!'):pl?(d.rdy[me]?'Waiting for '+on.opp+'…':'Arrange your fleet'):mine?'YOUR TURN':on.opp+' is thinking…';
- $('#st').className='sc'+(mine&&d.win==null&&!pl?' myturn':'');
+ $('#st').textContent=LOC?(d.win!=null?LNM(d.win)+' wins!':pl?(d.rdy[me]?'Fleet ready!':LNM(me)+', arrange your fleet'):LNM(d.turn)+"'s turn"):d.win!=null?(d.win==me?'You win!':on.opp+' wins!'):pl?(d.rdy[me]?'Waiting for '+on.opp+'…':'Arrange your fleet'):mine?'YOUR TURN':on.opp+' is thinking…';
+ $('#st').className='sc'+(mine&&d.win==null&&!pl?' myturn':'');$('#st').style.color=LOC&&!pl?(d.win!=null?(d.win?'#2563c9':'#e5392f'):(d.turn?'#2563c9':'#e5392f')):'';
  BR[cur](d,me,mine);
  const k=d.turn+'|'+(d.last==null?'':JSON.stringify(d.last))+'|'+(d.myshot?d.myshot.join('').length+d.myshot.reduce((a,b)=>a+b,0):'');
  const hits=d.myshot?d.myshot.concat(d.eshot).filter(v=>v==2).length:0;

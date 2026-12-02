@@ -1,3 +1,4 @@
+(function () {
 'use strict';
 // Turn-based board games: rules + bots. Each game: init, move(rd,i,d) -> result|undefined, view(rd,k), bot(rd,i,lvl) -> move
 const rnd = n => Math.floor(Math.random() * n), pick = a => a[rnd(a.length)];
@@ -233,4 +234,6 @@ const SB = {
   }
 };
 
-module.exports = { c4: C4, gomoku: GM, dots: DB, uttt: UT, sea: SB };
+const OUT = { c4: C4, gomoku: GM, dots: DB, uttt: UT, sea: SB };
+if (typeof module !== 'undefined' && module.exports) module.exports = OUT; else window.BGR = OUT;
+})();

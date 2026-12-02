@@ -2,7 +2,7 @@ const http = require('http'), fs = require('fs'), path = require('path');
 const { WebSocketServer } = require('ws');
 const BG = require('./boards');
 const rooms = {};
-const T = { '/manifest.json': 'application/json', '/sw.js': 'text/javascript', '/icon-192.png': 'image/png', '/icon-512.png': 'image/png', '/og.png': 'image/png', '/b.js': 'text/javascript', '/racec.js': 'text/javascript', '/mergec.js': 'text/javascript', '/meta.js': 'text/javascript', '/logo.png': 'image/png' };
+const T = { '/manifest.json': 'application/json', '/sw.js': 'text/javascript', '/icon-192.png': 'image/png', '/icon-512.png': 'image/png', '/og.png': 'image/png', '/b.js': 'text/javascript', '/racec.js': 'text/javascript', '/mergec.js': 'text/javascript', '/meta.js': 'text/javascript', '/boards.js': 'text/javascript', '/local.js': 'text/javascript', '/logo.png': 'image/png' };
 const srv = http.createServer((q, s) => {
   let p = q.url.split('?')[0];
   if (p == '/favicon.ico') p = '/icon-192.png';

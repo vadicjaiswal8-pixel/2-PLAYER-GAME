@@ -96,7 +96,7 @@ function emFace(i,col,sz){const I='#1a1a1a',S='stroke="'+I+'" stroke-width="2.6"
  return '<svg viewBox="0 0 40 40" width="'+sz+'" height="'+sz+'"><circle cx="20" cy="21" r="17" fill="'+col+'" stroke="'+I+'" stroke-width="3"/>'+eyes[i]+mouth[i]+'</svg>'}
 let emT=0,emCd=0;
 function emBtn(){let b=document.getElementById('et');if(!b){b=document.createElement('button');b.id='et';b.className='b';b.setAttribute('aria-label','Emotes');b.onclick=trayToggle;b.innerHTML=emFace(0,'#ffc93c',30);document.body.appendChild(b)}return b}
-function emSync(){const b=emBtn(),v=typeof view!='undefined'&&(view=='play'||view=='res')&&typeof room!='undefined'&&room&&n>1;b.style.display=v?'flex':'none';if(!v)trayClose()}
+function emSync(){const b=emBtn(),v=typeof view!='undefined'&&(view=='play'||view=='res')&&typeof room!='undefined'&&room&&n>1&&!(typeof LOC!='undefined'&&LOC);b.style.display=v?'flex':'none';if(!v)trayClose()}
 function trayClose(){const t=document.getElementById('etray');if(t)t.remove()}
 const QT=['Good luck!','Well played','So close!','One more?','Ha, nice try','Be right back'];
 function trayToggle(){if(document.getElementById('etray'))return trayClose();const t=document.createElement('div');t.id='etray';t.innerHTML=EL.map((l,i)=>'<button class="em" onclick="Meta.emote('+i+')">'+emFace(i,'#e5392f',40)+'<span>'+l+'</span></button>').join('')
@@ -141,7 +141,7 @@ function dailyCard(){const dl=dailyDef(),done=dyDone(),st=dyStreak(),pos=st%7,lv
 function playDaily(){const dl=dailyDef();if(room&&n>1&&!isBot()){msg='Your friend is in this room. Leave it to play the daily challenge.';ui();return}lvl=dl.lv;selG=dl.g;playBot(dl.g)}
 function playerCard(){const li=lvInfo(ST.earned);
  return '<div class="me" style="padding:5px 8px 5px 5px"><button class="b" style="margin:0;padding:0;min-height:0;border:0;box-shadow:none;background:none;display:flex" onclick="Meta.go(\'prof\')" aria-label="Profile">'+myHead(46)+'</button><input id="nin" maxlength="14" placeholder="Your name" value="'+esc(nm)+'" oninput="nmIn(this.value)"><button class="b" style="margin:0;padding:3px 9px;min-height:34px;font-size:15px;border-width:3px;box-shadow:2px 2px 0 #1a1a1a;white-space:nowrap" onclick="Meta.go(\'shop\')">Lv '+li.l+' · '+ST.stars+' '+star(16)+'</button></div>'}
-function quickRow(){return '<div style="display:flex;gap:8px;margin:6px 0 0"><button class="b" style="flex:1;margin:0;background:#cbd5e1;font-size:16px" onclick="Meta.go(\'prof\')">MY STATS</button><button class="b" style="flex:1;margin:0;background:#ffc93c;font-size:16px" onclick="Meta.go(\'shop\')">LOOKS SHOP</button></div>'}
+function quickRow(){return '<div class="qr" style="display:flex;gap:8px;margin:6px 0 0"><button class="b" style="flex:1;margin:0;background:#cbd5e1;font-size:16px" onclick="Meta.go(\'prof\')">MY STATS</button><button class="b" style="flex:1;margin:0;background:#ffc93c;font-size:16px" onclick="Meta.go(\'shop\')">LOOKS SHOP</button></div>'}
 function go(v){view=v;ui()}
 
 // ---------- profile ----------
